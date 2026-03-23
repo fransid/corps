@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercice d'anglais : Le corps humain - Sid KHALIFA</title>
+<style>
+  body {
+    font-family: "Comic Sans MS", Arial, sans-serif;
+    background-color: #f5f0dc;
+    margin: 0;
+    padding: 20px;
+  }
+  h1 {
+    text-align: center;
+    color: #444;
+    background-color: #ffda77;
+    padding: 15px;
+    border-radius: 10px;
+  }
+  .question {
+    background-color: #fff8e7;
+    border: 2px solid #f0c36d;
+    border-radius: 10px;
+    margin: 15px 0;
+    padding: 15px;
+  }
+  .options {
+    margin-top: 10px;
+  }
+  .options button {
+    background-color: #fdf4d3;
+    border: 2px solid #f0c36d;
+    border-radius: 6px;
+    padding: 8px 12px;
+    margin: 5px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .options button:hover {
+    background-color: #ffe59d;
+  }
+  .correct {
+    background-color: #b0f2b6 !important;
+    border-color: #28a428 !important;
+    color: #045f04;
+  }
+  .incorrect {
+    background-color: #f7b5b5 !important;
+    border-color: #d62828 !important;
+    color: #6b0000;
+  }
+  .controls {
+    text-align: center;
+    margin-top: 30px;
+  }
+  button.action {
+    background-color: #ffb84d;
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  button.action:hover {
+    background-color: #ff9f1c;
+  }
+  #score {
+    font-size: 18px;
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+  <h1>Exercice d'anglais : Le corps humain<br>Créé par Sid KHALIFA</h1>
+  
+  <div id="quiz"></div>
+
+  <div class="controls">
+    <button class="action" onclick="calculerScore()">Afficher le score</button>
+    <button class="action" onclick="corriger()">Corriger</button>
+    <p id="score"></p>
+  </div>
+
+<script>
+const questions = [
+  {fr:"tête", en:"head", opts:["head","hand","foot","arm"]},
+  {fr:"main", en:"hand", opts:["head","hand","leg","ear"]},
+  {fr:"pied", en:"foot", opts:["eye","mouth","foot","nose"]},
+  {fr:"jambe", en:"leg", opts:["finger","leg","knee","hair"]},
+  {fr:"bras", en:"arm", opts:["mouth","arm","face","shoulder"]},
+  {fr:"doigt", en:"finger", opts:["toe","finger","eye","chin"]},
+  {fr:"pouce", en:"thumb", opts:["neck","thumb","hair","nose"]},
+  {fr:"cœur", en:"heart", opts:["hand","heart","lung","stomach"]},
+  {fr:"oreille", en:"ear", opts:["eye","ear","lip","toe"]},
+  {fr:"œil", en:"eye", opts:["mouth","eye","nose","hand"]},
+  {fr:"nez", en:"nose", opts:["chin","mouth","ear","nose"]},
+  {fr:"bouche", en:"mouth", opts:["mouth","teeth","tongue","lip"]},
+  {fr:"dent", en:"tooth", opts:["lip","tongue","tooth","nose"]},
+  {fr:"genou", en:"knee", opts:["knee","foot","leg","hand"]},
+  {fr:"épaule", en:"shoulder", opts:["neck","hand","shoulder","arm"]},
+  {fr:"cou", en:"neck", opts:["arm","leg","neck","head"]},
+  {fr:"cheveu", en:"hair", opts:["hair","eye","nose","ear"]},
+  {fr:"joue", en:"cheek", opts:["chin","cheek","mouth","finger"]},
+  {fr:"menton", en:"chin", opts:["chin","cheek","eye","nose"]},
+  {fr:"dos", en:"back", opts:["back","belly","arm","chest"]}
+];
+
+function genererQuiz(){
+  const container = document.getElementById("quiz");
+  container.innerHTML = "";
+  questions.forEach((q,i)=>{
+    const div = document.createElement("div");
+    div.className = "question";
+    div.innerHTML = `<h3>${i+1}. Quel est le mot anglais pour <em>${q.fr}</em> ?</h3>
+    <div class="options">
+      ${q.opts.map(opt=>`<button onclick="choisir(${i},'${opt}',this)">${opt}</button>`).join("")}
+    </div>`;
+    container.appendChild(div);
+  });
+}
+
+let reponses = Array(questions.length).fill(null);
+
+function choisir(index, reponse, bouton){
+  const buttons = bouton.parentNode.querySelectorAll("button");
+  buttons.forEach(b=>b.disabled=true);
+  reponses[index] = reponse;
+  if(reponse === questions[index].en){
+    bouton.classList.add("correct");
+  } else {
+    bouton.classList.add("incorrect");
+  }
+}
+
+function calculerScore(){
+  let score = 0;
+  for(let i=0;i<questions.length;i++){
+    if(reponses[i] === questions[i].en) score++;
+  }
+  document.getElementById("score").textContent = `Ton score : ${score}/${questions.length}`;
+}
+
+function corriger(){
+  const questionDivs = document.querySelectorAll(".question");
+  questionDivs.forEach((div,i)=>{
+    const buttons = div.querySelectorAll("button");
+    buttons.forEach(b=>{
+      if(b.textContent === questions[i].en) b.classList.add("correct");
+    });
+  });
+}
+
+genererQuiz();
+</script>
+
+</body>
+</html>
